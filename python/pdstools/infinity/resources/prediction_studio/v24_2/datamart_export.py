@@ -8,7 +8,13 @@ from ..base import DataMartExport as PreviousDatamartExport
 class _DatamartExportV24_2Mixin:
     """v24.2 DatamartExport business logic — defined once."""
 
-    def __init__(self, client, referenceId: str, location: str, repositoryName: str):
+    def __init__(self,
+     client,
+     referenceId: str | None = None, 
+     location: str | None = None, 
+     repositoryName: str | None = None,
+        **kwargs
+     ):
         """Initialize the DataMartExport class.
 
         Parameters

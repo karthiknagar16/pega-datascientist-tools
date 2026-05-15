@@ -65,6 +65,7 @@ class _ModelMixin(ABC):
         lastUpdateTime: str | None = None,
         modelingTechnique: str | None = None,
         updatedBy: str | None = None,
+        **kwargs,
     ):
         super().__init__(client=client)  # type: ignore[call-arg]  # cooperative MRO: combined with SyncAPIResource/AsyncAPIResource
         self.model_id = modelId
@@ -97,6 +98,8 @@ class _PredictionMixin(ABC):
         lastUpdateTime: str,
         objective: str | None = None,
         subject: str | None = None,
+        type: str | None = None,
+        **kwargs,
     ):
         super().__init__(client=client)  # type: ignore[call-arg]  # cooperative MRO
         self.prediction_id = predictionId
@@ -105,6 +108,8 @@ class _PredictionMixin(ABC):
         self.subject = subject
         self.status = status
         self.last_update_time = datetime.strptime(lastUpdateTime, "%Y%m%dT%H%M%S.%f %Z")
+        if type is not None:
+            self.type = type
 
     @abstractmethod
     def get_metric(
